@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Http\Resources;
+
+use App\Models\WaitlistEntry;
+use Dedoc\Scramble\Attributes\SchemaName;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/** @mixin WaitlistEntry */
+#[SchemaName('InscricaoListaDeEspera')]
+class WaitlistEntryResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        $tz = config('partners.timezone');
+
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            /**
+             * Celular com DDD, só números.
+             *
+             * @example 11912345678
+             */
+            'phone' => $this->phone,
+            'email' => $this->email,
+            'city' => $this->city,
+            /** Como conheceu a bem.me: instagram, indicacao, encontros, whatsapp, google ou outro. */
+            'source' => $this->source,
+            /**
+             * O texto da opção, como a pessoa viu.
+             *
+             * @example Instagram
+             */
+            'source_label' => config('partners.waitlist_sources')[$this->source] ?? $this->source,
+            /** Autorizou receber mensagens por WhatsApp e e-mail. Sem autorização, não envie mensagens. */
+            'marketing_consent' => $this->marketing_consent,
+            /** Quando autorizou (nulo sem autorização). */
+            'consented_at' => $this->consented_at?->timezone($tz)->toIso8601String(),
+            /** Texto exato que a pessoa autorizou. */
+            'consent_text' => $this->consent_text,
+            /** Entrada na lista. */
+            'created_at' => $this->created_at->timezone($tz)->toIso8601String(),
+            /** Última atualização (quem entra de novo com o mesmo e-mail atualiza os dados). */
+            'updated_at' => $this->updated_at->timezone($tz)->toIso8601String(),
+        ];
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "The given data was invalid.": "Os dados enviados não são válidos.",
+    "(and :count more error)": "(e mais :count erro)",
+    "(and :count more errors)": "(e mais :count erros)",
+    "Too Many Attempts.": "Muitas tentativas. Espere um minuto e tente de novo."
+}
