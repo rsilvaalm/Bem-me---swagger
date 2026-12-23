@@ -29,7 +29,7 @@ Toda requisição exige token, menos o login. O cadastro é no painel, que gera 
 2. Demais chamadas com `Authorization: Bearer {token}`. O token vale `PARTNERS_TOKEN_TTL` minutos (padrão 24 h).
 3. `POST /api/v1/auth/logout` invalida o token.
 
-**Permissões por rota.** Cada rota de dados tem `->middleware('permission:<chave>')`; a chave precisa estar em `users.permissions` (marcada no painel), senão `403`. É lida a cada requisição: tirar a permissão no painel vale na hora. Rota nova com permissão nova: migração que insere a linha em `api_permissions` (chave, nome, descrição, rotas) + o middleware na rota. A documentação mostra o `403` e a chave exigida sozinha (`App\Docs\DocumentPermissions`).
+**Permissões por rota.** Cada rota de dados tem `->middleware('permission:<chave>')`; a chave precisa estar em `users.permissions` (marcada no painel), senão `403`. É lida a cada requisição: tirar a permissão no painel vale na hora. Rota nova com permissão nova: migração que insere a linha em `api_permissions` (chave, nome, descrição, rotas) + o middleware na rota. A documentação mostra o `403` sozinha (`App\Docs\DocumentPermissions`), sem citar a chave da permissão: não escreva "Exige a permissão…" nas descrições.
 
 Login com 10 tentativas por minuto por IP; demais rotas, 120/min. Usuário desativado perde o acesso na hora.
 
@@ -62,6 +62,7 @@ A versão aparece na documentação (`config/scramble.php`, `info.version`, ou `
 
 | Versão | Tipo | O que mudou |
 |---|---|---|
+| 1.5.1 | Customização | a documentação não cita mais as permissões exigidas (o 403 continua descrito) |
 | 1.5.0 | Endpoints | `POST /waitlist` (cadastros das páginas do marketing, permissão `waitlist.write`); a inscrição traz `origin`, `page` e `utm`, e `city`/`source` podem ser nulos |
 | 1.4.3 | Customização | caixas escuras em marrom escuro, logo horizontal no topo do menu, ícones (inclusive os do menu) em marrom escuro; logo centralizada; nome "API de parceiros"; histórico de versões saiu da visão geral |
 | 1.4.2 | Customização | cores, fontes e ícone da bem.me na documentação; sem o selo "powered by Stoplight" |

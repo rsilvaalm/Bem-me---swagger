@@ -10,7 +10,7 @@ use Dedoc\Scramble\Support\Generator\Types\ObjectType;
 use Dedoc\Scramble\Support\Generator\Types\StringType;
 use Dedoc\Scramble\Support\RouteInfo;
 
-/** Rotas com `permission:<chave>`: a documentação mostra a permissão exigida e a resposta 403. */
+/** Rotas com `permission:<chave>`: a documentação mostra a resposta 403, sem citar a chave da permissão. */
 class DocumentPermissions implements OperationTransformer
 {
     public function handle(Operation $operation, RouteInfo $routeInfo): void
@@ -25,7 +25,7 @@ class DocumentPermissions implements OperationTransformer
                 ->setRequired(['message']);
 
             $operation->addResponse(Response::make(403)
-                ->setDescription('Sem a permissão `'.substr($middleware, 11).'` no cadastro do usuário')
+                ->setDescription('O acesso do usuário não inclui esta rota')
                 ->setContent('application/json', Schema::fromType($body)));
         }
     }

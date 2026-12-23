@@ -25,8 +25,6 @@ class WaitlistController extends Controller
      * Inscrições na lista de espera do app, da mais recente para a mais antiga, paginadas. O período (`from`, `to`)
      * filtra pela data de entrada na lista, no horário de Brasília; os dois limites entram. Só envie mensagens a quem
      * tem `marketing_consent` verdadeiro.
-     *
-     * Exige a permissão `waitlist.read`.
      */
     public function index(WaitlistIndexRequest $request): AnonymousResourceCollection
     {
@@ -44,8 +42,6 @@ class WaitlistController extends Controller
      *
      * Quantas pessoas entraram na lista de espera no período (`from`, `to`, horário de Brasília, os dois limites
      * entram; sem período, desde o início), e quantas delas autorizaram receber mensagens.
-     *
-     * Exige a permissão `waitlist.read`.
      *
      * @response array{from: string|null, to: string|null, total: int, with_consent: int, without_consent: int}
      */
@@ -70,8 +66,6 @@ class WaitlistController extends Controller
      * logo depois que a pessoa enviar o formulário. O e-mail é a chave: se ele já está na lista (pelo site ou por outra
      * página), a inscrição é atualizada, sem duplicar; campos opcionais não enviados mantêm o que já havia. A autorização
      * vale como a última enviada. Responde `201` para inscrição nova e `200` para atualização.
-     *
-     * Exige a permissão `waitlist.write` (que não dá acesso para ler a lista).
      */
     public function store(WaitlistStoreRequest $request): JsonResponse
     {
