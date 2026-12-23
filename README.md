@@ -11,7 +11,7 @@ uma chave vazada aqui não pode chegar aos membros.
 
 | Tabela | Quem grava | O quê |
 |---|---|---|
-| `waitlist_entries` | o site (`Bem.me---Landing-page`, `/lista-de-espera`) | lista de espera do app; um registro por e-mail |
+| `waitlist_entries` | o site (`Bem.me---Landing-page`, `/lista-de-espera`) e `POST /api/v1/waitlist` (páginas do marketing) | lista de espera do app; um registro por e-mail; `api_user_id` nulo = veio do site |
 | `users` | o painel (admin.bemme.app.br → Site → API de parceiros) | quem consome a API e as permissões (`permissions`) |
 | `password_reset_tokens` | o painel | links de "defina sua senha" (7 dias, uso único) |
 | `api_permissions` | as migrações daqui | catálogo do que pode ser liberado; o painel lê para montar as opções |
@@ -39,6 +39,7 @@ Login com 10 tentativas por minuto por IP; demais rotas, 120/min. Usuário desat
 |---|---|
 | `GET /api/v1/waitlist?from=&to=&consent=&per_page=&page=` (`waitlist.read`) | lista de espera, mais recente primeiro, paginada (50 por página, até 200). `from`/`to` (`AAAA-MM-DD`, inclusive) filtram pela data de entrada no horário de Brasília; `consent=true` só quem autorizou mensagens |
 | `GET /api/v1/waitlist/count?from=&to=` (`waitlist.read`) | quantidade de inscritos no período (mesmas regras de data): `{from, to, total, with_consent, without_consent}` |
+| `POST /api/v1/waitlist` (`waitlist.write`, 60/min) | grava um cadastro de página externa: `name`, `phone` (com máscara ou +55), `email`, `city?`, `marketing_consent`, `consent_text` (obrigatório com autorização), `page?` (identificação da página), `source?`, `utm?` (`source, medium, campaign, content, term`). O e-mail é a chave: de novo, atualiza (`200`) sem apagar o que não veio; novo, `201`. Quem só grava não lê a lista |
 
 Datas saem em ISO 8601 no horário de Brasília; no banco ficam em UTC.
 
@@ -61,6 +62,7 @@ A versão aparece na documentação (`config/scramble.php`, `info.version`, ou `
 
 | Versão | Tipo | O que mudou |
 |---|---|---|
+| 1.5.0 | Endpoints | `POST /waitlist` (cadastros das páginas do marketing, permissão `waitlist.write`); a inscrição traz `origin`, `page` e `utm`, e `city`/`source` podem ser nulos |
 | 1.4.3 | Customização | caixas escuras em marrom escuro, logo horizontal no topo do menu, ícones (inclusive os do menu) em marrom escuro; logo centralizada; nome "API de parceiros"; histórico de versões saiu da visão geral |
 | 1.4.2 | Customização | cores, fontes e ícone da bem.me na documentação; sem o selo "powered by Stoplight" |
 | 1.4.1 | Customização | apresentação revista ("começando pelo marketing" saiu) e textos fixos da documentação em português |

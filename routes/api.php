@@ -13,4 +13,5 @@ Route::middleware(['auth:sanctum', 'throttle:120,1'])->group(function () {
 
     Route::get('/waitlist', [WaitlistController::class, 'index'])->middleware('permission:waitlist.read')->name('waitlist.index');
     Route::get('/waitlist/count', [WaitlistController::class, 'count'])->middleware('permission:waitlist.read')->name('waitlist.count');
+    Route::post('/waitlist', [WaitlistController::class, 'store'])->middleware(['permission:waitlist.write', 'throttle:60,1,post:waitlist|'])->name('waitlist.store');
 });

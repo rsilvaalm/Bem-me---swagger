@@ -12,7 +12,7 @@ class AuthTest extends TestCase
 
     private function user(array $attrs = []): User
     {
-        return User::create(['name' => 'Parceiros bem.me', 'email' => 'parceiros@bemme.app.br', 'password' => 'Senha-forte-123', 'permissions' => ['waitlist.read']] + $attrs);
+        return User::create($attrs + ['name' => 'Parceiros bem.me', 'email' => 'parceiros@bemme.app.br', 'password' => 'Senha-forte-123', 'permissions' => ['waitlist.read']]);
     }
 
     public function test_login_devolve_token_que_abre_as_rotas(): void
